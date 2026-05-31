@@ -1,0 +1,50 @@
+# Prometheus + Grafana for NetworkMonitor-v2.
+# The Python collector runs natively on the Windows host (it needs netsh/Wi-Fi);
+# Prometheus scrapes it across the container boundary via host.docker.internal.
+#
+#   docker compose up -d      # start
+#   docker compose down       # stop (data persists in named volumes)
+#
+# Grafana:    http://localhost:3001  (admin / admin on first login)
+# Prometheus: http://localhost:9090
+#
+# Grafana is published on host port 3001 because 3000 is already in use on this
+# machine (a node dev server). Change the left-hand number below if you prefer.
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: netmon-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=30d'
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: netmon-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_USERS_DEFAULT_THEME=dark
+    depends_on:
+      - prometheus
+
+volumes:
+  prom-data:
+  grafana-data:

@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # The native Windows collector exposes /metrics on the host at :9275.
+  # host.docker.internal resolves to the Windows host from inside the container.
+  - job_name: netmon
+    static_configs:
+      - targets: ['host.docker.internal:9275']

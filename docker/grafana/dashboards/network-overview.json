@@ -1,0 +1,378 @@
+{
+  "uid": "netmon-overview",
+  "title": "Network Overview",
+  "tags": ["netmon"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": { "list": [] },
+  "annotations": { "list": [] },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Wi-Fi RSSI (dBm)",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_rssi_dbm", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none", "decimals": 0,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "orange", "value": -75 },
+            { "color": "yellow", "value": -67 },
+            { "color": "green", "value": -60 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Signal quality",
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_signal_ratio", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit", "min": 0, "max": 1,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "yellow", "value": 0.4 },
+            { "color": "green", "value": 0.6 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Download (last test)",
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_bandwidth_mbps{direction=\"down\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Mbits", "decimals": 0,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "yellow", "value": 100 },
+            { "color": "green", "value": 300 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Upload (last test)",
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_bandwidth_mbps{direction=\"up\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Mbits", "decimals": 0,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "yellow", "value": 20 },
+            { "color": "green", "value": 100 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Active devices",
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_devices_active", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "thresholds": { "mode": "absolute", "steps": [ { "color": "blue", "value": null } ] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Internet packet loss (worst)",
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(netmon_latency_loss_ratio{target!=\"gateway\"})", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit", "min": 0, "max": 1,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "yellow", "value": 0.01 },
+            { "color": "red", "value": 0.02 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "auto", "justifyMode": "auto" }
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Current connection",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_ap_info", "refId": "A", "instant": true, "format": "table" }
+      ],
+      "options": { "showHeader": true },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "transformations": [
+        { "id": "organize", "options": {
+          "excludeByName": { "Time": true, "Value": true, "__name__": true, "job": true, "instance": true, "probe": true },
+          "renameByName": {}
+        } }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Wi-Fi RSSI over time",
+      "gridPos": { "h": 6, "w": 16, "x": 8, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_rssi_dbm", "legendFormat": "RSSI", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 10, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Latency (avg RTT)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_latency_rtt_ms{stat=\"avg\"}", "legendFormat": "{{target}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ms", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 5, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Packet loss",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_latency_loss_ratio", "legendFormat": "{{target}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 15, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Jitter",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_latency_jitter_ms", "legendFormat": "{{target}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ms", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 5, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "DNS resolution time",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "avg by (resolver) (netmon_dns_resolve_ms)", "legendFormat": "{{resolver}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ms", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 5, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Wi-Fi link rate",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_link_rate_mbps", "legendFormat": "{{direction}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Mbits", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 5, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Bandwidth (speedtest)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 26 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_bandwidth_mbps", "legendFormat": "{{direction}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Mbits", "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 10, "showPoints": "always", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "NIC throughput",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 26 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_net_throughput_bytes", "legendFormat": "{{direction}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Bps", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 10, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 16,
+      "type": "bargauge",
+      "title": "Channel occupancy (visible APs)",
+      "description": "Blue = your current channel",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 34 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "sort_desc(netmon_wifi_channel_occupancy)", "legendFormat": "{{band}} ch {{channel}}{{current}}", "refId": "A", "instant": true }
+      ],
+      "transformations": [
+        { "id": "renameByRegex", "options": { "regex": "(.+)1$", "renamePattern": "$1 ◀ YOU" } },
+        { "id": "renameByRegex", "options": { "regex": "(.+)0$", "renamePattern": "$1" } }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "none", "decimals": 0, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "yellow", "value": 3 }, { "color": "red", "value": 5 } ] } },
+        "overrides": [
+          { "matcher": { "id": "byRegexp", "options": ".*YOU.*" }, "properties": [
+            { "id": "color", "value": { "mode": "fixed", "fixedColor": "#3274D9" } }
+          ] }
+        ]
+      },
+      "options": { "orientation": "horizontal", "displayMode": "gradient", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "My APs RSSI",
+      "description": "Signal strength of APs you named in config.yaml (ap_map) over time.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 34 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_scan_rssi_dbm{ap!=\"\"}", "legendFormat": "{{ap}} ({{ssid}}) ch{{channel}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 5, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Strongest neighbor APs",
+      "description": "Nearby APs (signal > -75 dBm) that share your airspace. These compete for your channels.",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 71 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "netmon_wifi_scan_rssi_dbm{ap=\"\"} > -75", "legendFormat": "{{ssid}} ({{band}} ch{{channel}})", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "line", "lineInterpolation": "linear", "fillOpacity": 0, "showPoints": "never", "spanNulls": true } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 18,
+      "type": "bargauge",
+      "title": "2.4 GHz avg channel occupancy",
+      "description": "Average AP count per channel over the selected time range. Lower = quieter.",
+      "gridPos": { "h": 11, "w": 24, "x": 0, "y": 42 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"1\"}[$__range]))", "legendFormat": "1", "refId": "A", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"2\"}[$__range]))", "legendFormat": "2", "refId": "B", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"3\"}[$__range]))", "legendFormat": "3", "refId": "C", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"4\"}[$__range]))", "legendFormat": "4", "refId": "D", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"5\"}[$__range]))", "legendFormat": "5", "refId": "E", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"6\"}[$__range]))", "legendFormat": "6", "refId": "F", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"7\"}[$__range]))", "legendFormat": "7", "refId": "G", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"8\"}[$__range]))", "legendFormat": "8", "refId": "H", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"9\"}[$__range]))", "legendFormat": "9", "refId": "I", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"10\"}[$__range]))", "legendFormat": "10", "refId": "J", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"2.4 GHz\",channel=\"11\"}[$__range]))", "legendFormat": "11", "refId": "K", "instant": true }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none", "decimals": 1, "min": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "#1a7c11", "value": null },
+            { "color": "#fade2a", "value": 2 },
+            { "color": "#ff780a", "value": 4 },
+            { "color": "#f2495c", "value": 6 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "orientation": "horizontal", "displayMode": "gradient", "showUnfilled": true, "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "valueMode": "text", "minVizWidth": 8, "minVizHeight": 25, "text": { "titleSize": 14, "valueSize": 14 } }
+    },
+    {
+      "id": 19,
+      "type": "bargauge",
+      "title": "5 GHz avg channel occupancy",
+      "description": "Average AP count per channel over the selected time range. Lower = quieter.",
+      "gridPos": { "h": 18, "w": 24, "x": 0, "y": 53 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"36\"}[$__range]))", "legendFormat": "36", "refId": "A", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"40\"}[$__range]))", "legendFormat": "40", "refId": "B", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"44\"}[$__range]))", "legendFormat": "44", "refId": "C", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"48\"}[$__range]))", "legendFormat": "48", "refId": "D", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"52\"}[$__range]))", "legendFormat": "52", "refId": "E", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"56\"}[$__range]))", "legendFormat": "56", "refId": "F", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"60\"}[$__range]))", "legendFormat": "60", "refId": "G", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"64\"}[$__range]))", "legendFormat": "64", "refId": "H", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"100\"}[$__range]))", "legendFormat": "100", "refId": "I", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"104\"}[$__range]))", "legendFormat": "104", "refId": "J", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"108\"}[$__range]))", "legendFormat": "108", "refId": "K", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"112\"}[$__range]))", "legendFormat": "112", "refId": "L", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"132\"}[$__range]))", "legendFormat": "132", "refId": "M", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"136\"}[$__range]))", "legendFormat": "136", "refId": "N", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"149\"}[$__range]))", "legendFormat": "149", "refId": "O", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"153\"}[$__range]))", "legendFormat": "153", "refId": "P", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"157\"}[$__range]))", "legendFormat": "157", "refId": "Q", "instant": true },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" }, "expr": "max(avg_over_time(netmon_wifi_channel_occupancy{band=\"5 GHz\",channel=\"161\"}[$__range]))", "legendFormat": "161", "refId": "R", "instant": true }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none", "decimals": 1, "min": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "#1a7c11", "value": null },
+            { "color": "#fade2a", "value": 2 },
+            { "color": "#ff780a", "value": 4 },
+            { "color": "#f2495c", "value": 6 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "orientation": "horizontal", "displayMode": "gradient", "showUnfilled": true, "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "valueMode": "text", "minVizWidth": 8, "minVizHeight": 25, "text": { "titleSize": 14, "valueSize": 14 } }
+    }
+  ]
+}

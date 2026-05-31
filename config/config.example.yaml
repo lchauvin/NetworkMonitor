@@ -1,0 +1,86 @@
+# NetworkMonitor-v2 configuration.
+# Copy this file to config/config.yaml and edit. Any key you omit falls back to
+# the documented default below (config.py deep-merges your file onto the defaults),
+# so config.yaml can be as short as just your ntfy topic + AP map.
+
+# A label identifying this monitoring host. Lets you add more probes later
+# (laptop, Raspberry Pi) and tell their metrics apart in Grafana.
+probe: "main-pc"
+
+exporter:
+  host: "0.0.0.0"   # bind on all interfaces so the Dockerized Prometheus can reach
+                     # it via host.docker.internal:9275
+  port: 9275         # 9000 is taken by Docker/MinIO on this machine; 9275 is free
+
+# How often each collector runs, in seconds.
+intervals:
+  latency: 15
+  wifi: 10
+  wifi_scan: 60
+  dns: 30
+  system: 10
+  devices: 60
+  bandwidth: 1800     # 30 min — speedtest uses real bandwidth, keep it infrequent
+  alert_eval: 15
+
+targets:
+  ping_count: 5       # ICMP echoes per target per cycle (used for loss + jitter)
+  ping:
+    - { name: gateway,    host: auto }   # auto = your default gateway (the router)
+    - { name: cloudflare, host: 1.1.1.1 }
+    - { name: google,     host: 8.8.8.8 }
+  dns_resolvers:
+    - { name: router,     host: auto }   # auto = default gateway
+    - { name: cloudflare, host: 1.1.1.1 }
+    - { name: google,     host: 8.8.8.8 }
+  dns_domains:
+    - google.com
+    - cloudflare.com
+    - netflix.com       # streaming-relevant
+  bandwidth:
+    enabled: true
+    method: auto         # ookla | speedtest-cli | auto (prefers Ookla CLI if present)
+    ookla_path: ""       # full path to speedtest.exe; empty = search tools/ then PATH
+
+wifi:
+  # Substring used to pick the Wi-Fi NIC for throughput counters (psutil name).
+  interface_match: "Wi-Fi"
+  # Map each access point BSSID (lowercase) to a friendly name. Fill these in after
+  # running `python -m netmon.diagnose --wifi-scan` once — it lists every BSSID it sees.
+  ap_map:
+    # Example entries — replace with your own BSSIDs after running `python -m netmon.diagnose --wifi-scan`.
+    # Use lowercase colons for BSSIDs.
+    "aa:bb:cc:dd:ee:f0": "Router 2.4GHz"
+    "aa:bb:cc:dd:ee:f1": "Router 5GHz"
+    "aa:bb:cc:dd:ee:f2": "Extender 5GHz"
+
+devices:
+  # Optional MAC -> friendly name, for presence tracking of important devices.
+  known:
+    # "aa:bb:cc:dd:ee:ff": "Living Room TV"
+
+alerts:
+  enabled: true
+  debounce_samples: 3     # consecutive breached evaluations before an alert fires
+  recovery_samples: 3     # consecutive healthy evaluations before "recovered" fires
+  cooldown_seconds: 900   # minimum seconds between repeat alerts for the same rule
+  rules:
+    rssi_dbm_min: -72       # warn when Wi-Fi signal weaker than this
+    loss_ratio_max: 0.02    # warn above 2% packet loss to the internet
+    rtt_ms_max: 80          # warn when avg RTT to internet targets exceeds this
+    dns_ms_max: 200         # warn on slow DNS resolution
+    download_mbps_min: 100  # warn when a speedtest download falls below this
+    upload_mbps_min: 20     # warn when a speedtest upload falls below this
+    bufferbloat_ms_max: 150 # warn when latency rises this much under load (bufferbloat)
+    bufferbloat_ms_max: 150 # warn when latency rises this much under load (bufferbloat)
+
+ntfy:
+  enabled: true
+  base_url: "https://ntfy.sh"
+  # Pick a long, hard-to-guess topic and subscribe to it in the ntfy phone app.
+  topic: "CHANGE-ME-netmon-pick-something-random"
+
+analyze:
+  prometheus_url: "http://localhost:9090"
+  llm_enabled: false        # true + ANTHROPIC_API_KEY env var to enable LLM diagnosis
+  model: "claude-opus-4-8"
